@@ -1,0 +1,159 @@
+:root {
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --border: #e3e3df;
+  --accent: #2f6f4f;
+  --green: #2e8b57;
+  --green-bg: #e8f6ee;
+  --yellow: #a16207;
+  --yellow-bg: #fff6dc;
+  --red: #c0392b;
+  --red-bg: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  text-align: center;
+}
+
+.app-title { font-weight: 700; font-size: 15px; }
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* スタート */
+.intro {
+  padding: 24px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  margin-bottom: 8px;
+}
+.intro-lead { margin: 0 0 12px; font-size: 22px; font-weight: 700; line-height: 1.5; }
+.intro-text { margin: 0 0 8px; font-size: 16px; line-height: 1.7; }
+.intro-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
+/* 進み具合 */
+.progress { margin-bottom: 12px; }
+.progress-text { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.progress-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
+
+.question { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
+
+/* 選択肢 */
+.choices { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.choice {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+.choice:active { background: #f0f0ec; }
+.choice.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.primary,
+.secondary {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.primary { border: none; background: var(--accent); color: #fff; }
+.primary:disabled { opacity: 0.4; cursor: default; }
+.secondary { border: 1px solid var(--border); background: var(--card); color: var(--text); }
+
+.nav-back {
+  margin-top: 20px;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.text {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* iPhoneで入力時にズームされないよう16px以上 */
+  resize: vertical;
+}
+
+/* 判定 */
+.verdict { padding: 24px 18px; border-radius: 14px; margin-bottom: 20px; text-align: center; }
+.verdict-go { background: var(--green-bg); }
+.verdict-watch { background: var(--yellow-bg); }
+.verdict-stop { background: var(--red-bg); }
+.verdict-label { margin: 0 0 10px; font-size: 30px; font-weight: 800; }
+.verdict-go .verdict-label { color: var(--green); }
+.verdict-watch .verdict-label { color: var(--yellow); }
+.verdict-stop .verdict-label { color: var(--red); }
+.verdict-message { margin: 0; font-size: 15px; line-height: 1.7; }
+
+.section-label { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+.flags { margin-bottom: 20px; }
+.flag-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.flag {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  border-left: 4px solid var(--border);
+}
+.flag-yellow { border-left-color: #e0b84a; }
+.flag-red { border-left-color: var(--red); }
+.flag-q { font-size: 15px; }
+.flag-a { font-size: 13px; color: var(--muted); padding-left: 1.6em; }
+
+.feeling { margin-bottom: 8px; }
+.feeling-text {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: break-word;
+}
